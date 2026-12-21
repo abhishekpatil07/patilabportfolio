@@ -1,0 +1,23 @@
+{
+  "name": "patilabportfolio",
+  "version": "1.0.0",
+  "description": "Abhishek Patil's Business Analyst Portfolio",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhishekpatil07/patilabportfolio.git"
+  },
+  "keywords": ["portfolio", "business-analyst"],
+  "author": "Abhishek Patil",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/abhishekpatil07/patilabportfolio/issues"
+  },
+  "homepage": "https://github.com/abhishekpatil07/patilabportfolio#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
+  }
+}
