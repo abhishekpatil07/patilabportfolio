@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Patil — Business Analyst</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#0c0b10',
+            canvasAlt: '#110f17',
+            surface: '#14121a',
+            surfaceHover: '#1b1824',
+            hairline: '#272433',
+            accent: '#8b7cf6',
+            accentHover: '#a78bfa',
+            steel: '#a78bfa',
+            steelSoft: 'rgba(139, 124, 246, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base refined dark plum/violet theme with dynamic preset overrides */
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #0c0b10;
+      --bg-canvas-alt: #110f17;
+      --bg-surface: #14121a;
+      --bg-surface-hover: #1b1824;
+      --border-hairline: #272433;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --accent-primary: #8b7cf6;
+      --accent-hover: #a78bfa;
+      --accent-highlight: #a78bfa;
+      --accent-soft: rgba(139, 124, 246, 0.14);
+      --accent-glow: rgba(139, 124, 246, 0.14);
+      --accent-ring: rgba(139, 124, 246, 0.24);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle plum/violet ambient top glow */
+    .hero-glow {
+      background: radial-gradient(680px circle at 22% 0%, var(--accent-glow), transparent 70%);
+    }
+
+    /* Smooth section reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active nav indicator */
+    .nav-link.is-active {
+      color: var(--accent-highlight);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-hairline);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Slide-over transition */
+    #editorBackdrop {
+      transition: opacity 0.25s ease;
+    }
+    #editorDrawer {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Accessible focus ring */
+    :focus-visible {
+      outline: 2px solid var(--accent-highlight);
+      outline-offset: 2px;
+    }
+
+    /* Form inputs inside editor */
+    .editor-input {
+      width: 100%;
+      background-color: var(--bg-canvas-alt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .editor-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+    .editor-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Semantic surface & accent helpers driven by active preset */
+    .bg-canvas { background-color: var(--bg-canvas) !important; }
+    .bg-canvasAlt { background-color: var(--bg-canvas-alt) !important; }
+    .bg-surface { background-color: var(--bg-surface) !important; }
+    .hover\:bg-surfaceHover:hover { background-color: var(--bg-surface-hover) !important; }
+    .border-hairline { border-color: var(--border-hairline) !important; }
+    .text-steel { color: var(--accent-highlight) !important; }
+    .hover\:text-steel:hover { color: var(--accent-highlight) !important; }
+    .group:hover .group-hover\:text-steel { color: var(--accent-highlight) !important; }
+    .bg-steel { background-color: var(--accent-highlight) !important; }
+    .bg-steelSoft { background-color: var(--accent-soft) !important; }
+    .bg-accent { background-color: var(--accent-primary) !important; }
+    .hover\:bg-accent:hover { background-color: var(--accent-primary) !important; }
+    .hover\:bg-accentHover:hover { background-color: var(--accent-hover) !important; }
+    .border-accent\/40 { border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent) !important; }
+    .border-accent\/45 { border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent) !important; }
+    .border-accent\/50 { border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent) !important; }
+    .border-accent\/55 { border-color: color-mix(in srgb, var(--accent-primary) 55%, transparent) !important; }
+    .border-accent\/60 { border-color: color-mix(in srgb, var(--accent-primary) 60%, transparent) !important; }
+    .hover\:border-accent\/40:hover { border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent) !important; }
+    .hover\:border-accent\/45:hover { border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent) !important; }
+    .hover\:border-accent\/50:hover { border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent) !important; }
+    .hover\:border-accent\/55:hover { border-color: color-mix(in srgb, var(--accent-primary) 55%, transparent) !important; }
+    .hover\:border-accent\/60:hover { border-color: color-mix(in srgb, var(--accent-primary) 60%, transparent) !important; }
+    .ring-accent\/70 { --tw-ring-color: color-mix(in srgb, var(--accent-primary) 70%, transparent) !important; }
+    .ring-offset-canvas { --tw-ring-offset-color: var(--bg-canvas) !important; }
+    .border-steel { border-color: var(--accent-highlight) !important; }
+
+    /* Print / Resume styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header, footer, #editorModal, #toast, .hero-glow, #resumeBackdrop {
+        display: none !important;
+      }
+      #resumeModal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+      }
+      #resumeSheet {
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-zinc-100 min-h-screen flex flex-col selection:bg-[#6488a8]/30 selection:text-white">
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-[420px] hero-glow z-0" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphism Navigation -->
+  <header class="sticky top-0 z-40 w-full border-b border-hairline/90 bg-canvas/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" id="navBrand" class="text-sm font-semibold tracking-tight text-white hover:text-steel transition-colors whitespace-nowrap">
+        Abhishek Patil
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 text-sm text-zinc-400">
+        <a href="#about" class="nav-link hover:text-steel transition-colors">About</a>
+        <a href="#experience" class="nav-link hover:text-steel transition-colors">Experience</a>
+        <a href="#projects" class="nav-link hover:text-steel transition-colors">Projects</a>
+        <a href="#education" class="nav-link hover:text-steel transition-colors">Education</a>
+        <a href="#skills" class="nav-link hover:text-steel transition-colors">Skills</a>
+        <a href="#contact" class="nav-link hover:text-steel transition-colors">Contact</a>
+        <span class="h-4 w-px bg-hairline" aria-hidden="true"></span>
+        <div class="flex items-center gap-3">
+          <a id="navLinkedIn" href="https://www.linkedin.com/in/patilab" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-zinc-400 hover:text-steel transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a id="navGitHub" href="https://github.com/abhishekpatil07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-zinc-400 hover:text-steel transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+          </a>
+          <button
+            id="openResumeBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-accent/50 bg-steelSoft text-steel hover:bg-accent hover:text-white text-xs font-medium transition-colors cursor-pointer"
+          >
+            CV / Resume
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="md:hidden p-2 -mr-2 rounded-lg text-zinc-400 hover:text-steel hover:bg-surface transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          <path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-canvas/95 backdrop-blur-md px-5 py-4 space-y-1">
+      <a href="#about" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm text-zinc-300 hover:text-steel hover:bg-surface transition-colors">About</a>
+      <a href="#experience" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm text-zinc-300 hover:text-steel hover:bg-surface transition-colors">Experience</a>
+      <a href="#projects" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm text-zinc-300 hover:text-steel hover:bg-surface transition-colors">Projects</a>
+      <a href="#education" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm text-zinc-300 hover:text-steel hover:bg-surface transition-colors">Education</a>
+      <a href="#skills" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm text-zinc-300 hover:text-steel hover:bg-surface transition-colors">Skills</a>
+      <a href="#contact" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm text-zinc-300 hover:text-steel hover:bg-surface transition-colors">Contact</a>
+      <div class="pt-2 flex items-center gap-2">
+        <button id="openResumeMobileBtn" type="button" class="flex-1 py-2.5 px-3 rounded-lg border border-accent/50 bg-steelSoft text-steel text-sm font-medium text-center">CV / Resume</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8">
+
+    <!-- 1. Hero / About Section -->
+    <section id="about" class="pt-14 sm:pt-20 pb-16 sm:pb-20 scroll-mt-20">
+      <div class="max-w-3xl">
+        <!-- Circular Profile Photo with AP Fallback -->
+        <div class="mb-7 relative w-32 h-32 sm:w-[140px] sm:h-[140px]">
+          <div class="w-full h-full rounded-full ring-2 ring-accent/70 ring-offset-4 ring-offset-canvas overflow-hidden bg-surface flex items-center justify-center shadow-2xl shadow-black/60">
+            <img
+              id="heroPhoto"
+              src="./profile.jpg"
+              alt="Abhishek Patil"
+              class="w-full h-full object-cover object-top"
+            />
+            <div
+              id="heroPhotoFallback"
+              class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-surfaceHover to-surface text-3xl sm:text-4xl font-semibold tracking-tight text-steel select-none"
+              aria-label="Abhishek Patil initials"
+            >
+              AP
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-steelSoft border border-accent/40 text-xs text-steel mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-steel"></span>
+          <span id="heroSubtitle">Business Analyst | Bengaluru, IN</span>
+        </div>
+
+        <h1 id="heroName" class="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-white leading-[1.1]">
+          Abhishek Patil
+        </h1>
+
+        <p id="heroBio" class="mt-5 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+          Technology professional with 3+ years of experience across enterprise application development in healthcare technology and business operations. Experienced in understanding business workflows, working with SQL, investigating production issues, performing root cause analysis, supporting releases and collaborating with cross-functional teams to document user stories from client requirements.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div id="heroActions" class="mt-8 flex flex-wrap items-center gap-3">
+          <!-- Rendered dynamically from PORTFOLIO_DATA -->
+        </div>
+      </div>
+
+      <!-- Compact Impact Highlights Strip -->
+      <div id="metricsGrid" class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Rendered dynamically from PORTFOLIO_DATA -->
+      </div>
+    </section>
+
+    <hr class="border-hairline" />
+
+    <!-- 2. Experience Section -->
+    <section id="experience" class="py-16 sm:py-20 scroll-mt-16 reveal">
+      <div class="flex items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-steel/80 mb-2">Career</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Experience</h2>
+        </div>
+      </div>
+
+      <div id="experienceList" class="relative border-l border-hairline pl-6 sm:pl-8 space-y-12 ml-1.5">
+        <!-- Rendered dynamically from PORTFOLIO_DATA -->
+      </div>
+    </section>
+
+    <hr class="border-hairline" />
+
+    <!-- 3. Projects Section -->
+    <section id="projects" class="py-16 sm:py-20 scroll-mt-16 reveal">
+      <div class="flex items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-steel/80 mb-2">Selected Work</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Projects</h2>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered dynamically from PORTFOLIO_DATA -->
+      </div>
+    </section>
+
+    <hr class="border-hairline" />
+
+    <!-- 4. Education -->
+    <section id="education" class="py-16 sm:py-20 scroll-mt-16 reveal">
+      <div class="mb-10">
+        <p class="text-xs font-medium uppercase tracking-widest text-steel/80 mb-2">Background</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Education</h2>
+      </div>
+
+      <div id="educationGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered dynamically from PORTFOLIO_DATA -->
+      </div>
+    </section>
+
+    <hr class="border-hairline" />
+
+    <!-- 5. Skills & Certifications -->
+    <section id="skills" class="py-16 sm:py-20 scroll-mt-16 reveal">
+      <div class="mb-10">
+        <p class="text-xs font-medium uppercase tracking-widest text-steel/80 mb-2">Capabilities</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Skills & Certifications</h2>
+      </div>
+
+      <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Rendered dynamically from PORTFOLIO_DATA -->
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-2.5">
+        <span class="text-xs font-medium text-zinc-500 mr-1 uppercase tracking-wider">Certifications</span>
+        <div id="certificationsList" class="flex flex-wrap gap-2">
+          <!-- Rendered dynamically from PORTFOLIO_DATA -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-hairline" />
+
+    <!-- 6. Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 scroll-mt-16 reveal">
+      <div class="rounded-2xl bg-surface border border-hairline hover:border-accent/40 transition-colors p-7 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div class="max-w-lg">
+          <p class="text-xs font-medium uppercase tracking-widest text-steel/80 mb-2">Contact</p>
+          <h2 id="contactHeading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            Open to Business Analyst & Product Operations roles.
+          </h2>
+          <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Reach out for opportunities, collaborations, or a quick conversation about business analysis, workflows, and data-driven delivery.
+          </p>
+        </div>
+
+        <div id="contactLinks" class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+          <!-- Rendered dynamically from PORTFOLIO_DATA -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-hairline bg-canvas">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p id="footerCopy">© 2026 Abhishek Patil. Built for clarity & speed.</p>
+
+      <div class="flex items-center gap-4">
+        <span id="localSaveBadge" class="hidden inline-flex items-center gap-1.5 text-steel">
+          <span class="w-1.5 h-1.5 rounded-full bg-steel"></span>
+          Local edits active
+        </span>
+
+        <button
+          id="openEditorBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hairline bg-surface hover:border-accent/60 hover:bg-surfaceHover hover:text-steel text-zinc-300 transition-colors cursor-pointer"
+          aria-label="Edit portfolio content"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+          </svg>
+          Edit Content
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CV / Resume Modal -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden overflow-y-auto p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div id="resumeBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div id="resumeSheet" class="relative z-10 max-w-3xl mx-auto rounded-2xl bg-surface border border-accent/40 shadow-2xl p-6 sm:p-9 text-zinc-200">
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-hairline">
+        <div>
+          <h2 id="resumeTitle" class="text-2xl font-semibold text-white">Abhishek Patil</h2>
+          <p class="text-sm text-steel mt-0.5">Business Analyst · Bengaluru, IN</p>
+          <p class="text-xs text-zinc-400 mt-1">+91 7411581997 · abhishekpatil951@gmail.com · linkedin.com/in/patilab · github.com/abhishekpatil07</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="printResumeBtn" type="button" class="px-3.5 py-2 rounded-lg bg-accent hover:bg-accentHover text-white text-xs font-semibold transition-colors cursor-pointer">
+            Print / Save PDF
+          </button>
+          <button id="closeResumeBtn" type="button" class="px-3 py-2 rounded-lg border border-hairline bg-canvasAlt hover:border-accent/50 text-xs text-zinc-300 cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+      <div id="resumeContent" class="mt-6 space-y-6 text-sm leading-relaxed">
+        <!-- Rendered dynamically from state.data -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div class="px-4 py-2.5 rounded-xl bg-surface border border-hairline shadow-2xl text-sm text-zinc-100 flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-zinc-200"></span>
+      <span id="toastMessage">Saved</span>
+    </div>
+  </div>
+
+  <!-- Slide-Over Portfolio Editor Modal -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <!-- Backdrop -->
+    <div id="editorBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Drawer -->
+    <div
+      id="editorDrawer"
+      class="fixed inset-y-0 right-0 w-full max-w-2xl bg-canvasAlt border-l border-hairline shadow-2xl flex flex-col translate-x-full"
+    >
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <h2 id="editorTitle" class="text-base font-semibold text-white">Edit Portfolio Content</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Changes save locally in your browser. Export <code class="text-zinc-200">data.json</code> to update your hosted site.</p>
+        </div>
+        <button
+          id="closeEditorBtn"
+          type="button"
+          aria-label="Close editor"
+          class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-surface transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Tabs -->
+      <div class="px-6 border-b border-hairline flex items-center gap-1 overflow-x-auto shrink-0" role="tablist">
+        <button type="button" data-tab="profile" class="editor-tab px-3 py-3 text-xs font-medium border-b-2 border-steel text-steel whitespace-nowrap">Profile</button>
+        <button type="button" data-tab="experience" class="editor-tab px-3 py-3 text-xs font-medium border-b-2 border-transparent text-zinc-400 hover:text-steel whitespace-nowrap">Experience</button>
+        <button type="button" data-tab="projects" class="editor-tab px-3 py-3 text-xs font-medium border-b-2 border-transparent text-zinc-400 hover:text-steel whitespace-nowrap">Projects</button>
+        <button type="button" data-tab="skills" class="editor-tab px-3 py-3 text-xs font-medium border-b-2 border-transparent text-zinc-400 hover:text-steel whitespace-nowrap">Skills & Edu</button>
+        <button type="button" data-tab="json" class="editor-tab px-3 py-3 text-xs font-medium border-b-2 border-transparent text-zinc-400 hover:text-steel whitespace-nowrap">Raw JSON</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="editorBody" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <!-- Populated dynamically when editor opens or switches tabs -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-6 py-4 border-t border-hairline bg-canvas flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <button
+            id="resetDataBtn"
+            type="button"
+            class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-red-400 border border-hairline hover:border-red-500/40 transition-colors cursor-pointer"
+          >
+            Reset to Default
+          </button>
+          <label class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-300 hover:text-steel border border-hairline bg-surface hover:border-accent/50 transition-colors cursor-pointer">
+            Import JSON
+            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+          <button
+            id="copyJsonBtn"
+            type="button"
+            class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-300 hover:text-steel border border-hairline bg-surface hover:border-accent/50 transition-colors cursor-pointer"
+          >
+            Copy JSON
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-lg text-xs font-medium text-steel bg-steelSoft hover:bg-accent/25 border border-accent/40 transition-colors cursor-pointer"
+          >
+            Export data.json
+          </button>
+          <button
+            id="saveEditorBtn"
+            type="button"
+            class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-accent hover:bg-accentHover transition-colors cursor-pointer"
+          >
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PORTFOLIO SCRIPT & SINGLE SOURCE OF TRUTH (PORTFOLIO_DATA)             -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * ======================================================================
+     * PORTFOLIO_DATA — Edit anything in this single object to update the site!
+     * Tip: Click "Edit Content" in the footer to update visually, upload a
+     * local profile image, and export a fresh data.json anytime.
+     * ======================================================================
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Abhishek Patil",
+        role: "Business Analyst",
+        location: "Bengaluru, IN",
+        themePreset: "plum",
+        profilePhoto: "./profile.jpg",
+        initials: "AP",
+        bio: "Technology professional with 3+ years of experience across enterprise application development in healthcare technology and business operations. Experienced in understanding business workflows, working with SQL, investigating production issues, performing root cause analysis, supporting releases and collaborating with cross-functional teams to document user stories from client requirements.",
+        contactHeading: "Open to Business Analyst & Product Operations roles.",
+        email: "abhishekpatil951@gmail.com",
+        phone: "+91 7411581997",
+        linkedin: "https://www.linkedin.com/in/patilab",
+        github: "https://github.com/abhishekpatil07"
+      },
+      metrics: [
+        { value: "3+ yrs", label: "Enterprise Tech & Operations" },
+        { value: "35%", label: "Fewer Post-Deployment Errors" },
+        { value: "30%", label: "Higher Reporting Accuracy" },
+        { value: "95%", label: "Avg. Monthly B2B Sales Target" }
+      ],
+      experience: [
+        {
+          company: "CURRYS PLC",
+          role: "Sales Consultant",
+          location: "Dublin, Ireland",
+          period: "Jul 2025 - Sept 2026",
+          highlights: [
+            "Managed a portfolio of 15 B2B accounts, maintaining customer and order records, tracking purchasing patterns and averaging 95% of monthly sales targets.",
+            "Maintained structured and traceable records across CRM and order-processing systems to support account management and order fulfilment.",
+            "Analysed B2B purchasing patterns to identify customer needs and recommend relevant technology solutions, supporting sales conversion and account growth."
+          ]
+        },
+        {
+          company: "IQVIA",
+          role: "Analyst",
+          location: "Bengaluru, India",
+          period: "Jun 2022 - Jul 2024",
+          highlights: [
+            "Documented user stories from client requirements and supported release planning through capacity estimation and milestone coordination, contributing to 4 consecutive releases over 4 months.",
+            "Reduced post-deployment errors by 35% by analysing recurring production incidents, identifying root causes and refactoring critical application components.",
+            "Defined process improvements and validation controls for sensitive healthcare data workflows, coordinating cross-functional teams, improving system accuracy by 25%.",
+            "Built KPI trackers and operational dashboards using Appian and SQL to support stakeholder reporting and data-driven decision-making, improving reporting accuracy by 30%.",
+            "Facilitated end-user training during system upgrades and go-lives by developing case studies, maintaining implementation documents, and configuration guides to support knowledge transfer and release readiness."
+          ]
+        }
+      ],
+      projects: [
+        {
+          title: "B2B Manufacturing Client",
+          subtitle: "MSc Industry Project | Consultant",
+          period: "Dublin, Ireland | May 2025 - Jul 2025",
+          description: [
+            "Analysed system, user, and operational requirements to assess the feasibility of implementing a digital sustainability platform and identify risks in the original delivery approach for a leading European B2B polymer manufacturer.",
+            "Assessed alternative solution architectures and built a roadmap for a web-first implementation decision based on scalability, adoption, and operational impact, positioning the client for long-term market leadership."
+          ],
+          tags: ["Business Analysis", "Solution Architecture", "Roadmap", "B2B"],
+          link: ""
+        },
+        {
+          title: "Automated KPI & Incident Reporting Tool",
+          subtitle: "AI Reporting Automation",
+          period: "Dublin, Ireland | July 2026",
+          description: [
+            "Built a Python-based reporting tool that computes KPIs and generates charts from incident data, integrating the Claude API to produce AI-written executive summaries, resulting in a reusable pipeline replacing manual reporting steps."
+          ],
+          tags: ["Python", "Claude API", "Automation", "KPI Reporting"],
+          link: "https://github.com/abhishekpatil07"
+        }
+      ],
+      education: [
+        {
+          school: "Trinity College Dublin",
+          degree: "MSc Business Management",
+          location: "Dublin, Ireland",
+          period: "Sep 2024 - Oct 2025"
+        },
+        {
+          school: "Dayananda Sagar College of Engineering",
+          degree: "B.E Electronics Engineering (Minor: Computer Science)",
+          location: "Bengaluru, India",
+          period: "Aug 2018 - Jun 2022"
+        }
+      ],
+      certifications: [
+        "Generative AI for PM",
+        "Disciplined Agile"
+      ],
+      skills: [
+        {
+          category: "Data & Technical",
+          items: ["SQL", "Appian", "JavaScript", "Python", "JSON", "APIs", "Power BI", "Microsoft Office Suite"]
+        },
+        {
+          category: "Business & Project Tools",
+          items: ["JIRA", "Confluence", "ALM", "SharePoint", "Google Analytics"]
+        },
+        {
+          category: "Methodologies",
+          items: ["Agile", "Waterfall", "Scrum", "Lean"]
+        },
+        {
+          category: "BA & Delivery",
+          items: ["User Story Documentation", "Data Validation", "KPI Reporting", "UAT Support", "SOPs", "SDLC Documentation"]
+        }
+      ]
+    };
+
+    /* ------------------------------------------------------------------ */
+    /* State Management & LocalStorage Persistence                         */
+    /* ------------------------------------------------------------------ */
+    const STORAGE_KEY = "abhishek_portfolio_data_v1";
+
+    const THEME_PRESETS = {
+      plum: {
+        label: "Plum",
+        swatch: "#8b7cf6",
+        canvas: "#0c0b10",
+        canvasAlt: "#110f17",
+        surface: "#14121a",
+        surfaceHover: "#1b1824",
+        hairline: "#272433",
+        accent: "#8b7cf6",
+        accentHover: "#a78bfa",
+        highlight: "#a78bfa",
+        soft: "rgba(139, 124, 246, 0.14)",
+        glow: "rgba(139, 124, 246, 0.14)",
+        ring: "rgba(139, 124, 246, 0.24)"
+      },
+      steel: {
+        label: "Steel Blue",
+        swatch: "#6488a8",
+        canvas: "#0a0a0a",
+        canvasAlt: "#0f0f0f",
+        surface: "#141414",
+        surfaceHover: "#181818",
+        hairline: "#262626",
+        accent: "#6488a8",
+        accentHover: "#7aa2c7",
+        highlight: "#7aa2c7",
+        soft: "rgba(100, 136, 168, 0.14)",
+        glow: "rgba(100, 136, 168, 0.11)",
+        ring: "rgba(100, 136, 168, 0.22)"
+      },
+      neutral: {
+        label: "Neutral",
+        swatch: "#a1a1aa",
+        canvas: "#0a0a0a",
+        canvasAlt: "#0f0f0f",
+        surface: "#141414",
+        surfaceHover: "#1a1a1a",
+        hairline: "#262626",
+        accent: "#d4d4d8",
+        accentHover: "#f4f4f5",
+        highlight: "#e4e4e7",
+        soft: "rgba(228, 228, 231, 0.12)",
+        glow: "rgba(228, 228, 231, 0.08)",
+        ring: "rgba(228, 228, 231, 0.2)"
+      },
+      emerald: {
+        label: "Emerald",
+        swatch: "#10b981",
+        canvas: "#0b0f14",
+        canvasAlt: "#0e141b",
+        surface: "#111827",
+        surfaceHover: "#172033",
+        hairline: "#1f2937",
+        accent: "#10b981",
+        accentHover: "#34d399",
+        highlight: "#34d399",
+        soft: "rgba(16, 185, 129, 0.14)",
+        glow: "rgba(16, 185, 129, 0.12)",
+        ring: "rgba(16, 185, 129, 0.24)"
+      }
+    };
+
+    function applyThemePreset(presetKey) {
+      const preset = THEME_PRESETS[presetKey] || THEME_PRESETS.plum;
+      const root = document.documentElement;
+      root.style.setProperty("--bg-canvas", preset.canvas);
+      root.style.setProperty("--bg-canvas-alt", preset.canvasAlt);
+      root.style.setProperty("--bg-surface", preset.surface);
+      root.style.setProperty("--bg-surface-hover", preset.surfaceHover);
+      root.style.setProperty("--border-hairline", preset.hairline);
+      root.style.setProperty("--accent-primary", preset.accent);
+      root.style.setProperty("--accent-hover", preset.accentHover);
+      root.style.setProperty("--accent-highlight", preset.highlight);
+      root.style.setProperty("--accent-soft", preset.soft);
+      root.style.setProperty("--accent-glow", preset.glow);
+      root.style.setProperty("--accent-ring", preset.ring);
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { data: JSON.parse(saved), isCustom: true };
+        }
+      } catch (err) {
+        console.warn("Could not read saved portfolio data:", err);
+      }
+      return { data: deepClone(PORTFOLIO_DATA), isCustom: false };
+    }
+
+    let state = loadData();
+    let activeTab = "profile";
+    let draftData = null;
+    let toastTimer = null;
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Render Functions                                                    */
+    /* ------------------------------------------------------------------ */
+    function renderPortfolio() {
+      const d = state.data;
+      applyThemePreset(d.profile.themePreset || "plum");
+      document.title = `${d.profile.name} — ${d.profile.role}`;
+
+      document.getElementById("navBrand").textContent = d.profile.name;
+      const navLinkedIn = document.getElementById("navLinkedIn");
+      const navGitHub = document.getElementById("navGitHub");
+      if (navLinkedIn) navLinkedIn.href = d.profile.linkedin || "#";
+      if (navGitHub) navGitHub.href = d.profile.github || "#";
+
+      document.getElementById("heroSubtitle").textContent = `${d.profile.role} | ${d.profile.location}`;
+      document.getElementById("heroName").textContent = d.profile.name;
+      document.getElementById("heroBio").textContent = d.profile.bio;
+      document.getElementById("contactHeading").textContent = d.profile.contactHeading || "Open to Business Analyst & Product Operations roles.";
+      document.getElementById("footerCopy").textContent = `© ${new Date().getFullYear()} ${d.profile.name}. Built for clarity & speed.`;
+
+      // Profile Photo + AP Fallback
+      const heroPhoto = document.getElementById("heroPhoto");
+      const heroPhotoFallback = document.getElementById("heroPhotoFallback");
+      const photoUrl = (d.profile.profilePhoto || "").trim();
+      const initials = (d.profile.initials || d.profile.name.split(" ").map(n => n[0]).join("").slice(0, 2) || "AP").toUpperCase();
+      heroPhotoFallback.textContent = initials;
+
+      if (photoUrl) {
+        heroPhoto.classList.remove("hidden");
+        heroPhotoFallback.classList.add("hidden");
+        heroPhotoFallback.classList.remove("flex");
+        heroPhoto.onerror = () => {
+          heroPhoto.classList.add("hidden");
+          heroPhotoFallback.classList.remove("hidden");
+          heroPhotoFallback.classList.add("flex");
+        };
+        heroPhoto.src = photoUrl;
+      } else {
+        heroPhoto.classList.add("hidden");
+        heroPhotoFallback.classList.remove("hidden");
+        heroPhotoFallback.classList.add("flex");
+      }
+
+      document.getElementById("localSaveBadge").classList.toggle("hidden", !state.isCustom);
+
+      // Hero Action Buttons
+      const actions = [
+        `
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-semibold shadow-lg shadow-[#6488a8]/20 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
+            </svg>
+            View Projects
+          </a>
+        `
+      ];
+      if (d.profile.linkedin) {
+        actions.push(`
+          <a href="${esc(d.profile.linkedin)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-hairline hover:border-accent/50 text-zinc-200 hover:text-steel text-sm font-medium transition-colors">
+            <svg class="w-4 h-4 text-steel" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            LinkedIn
+          </a>
+        `);
+      }
+      if (d.profile.email) {
+        actions.push(`
+          <a href="mailto:${esc(d.profile.email)}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-hairline hover:border-accent/50 text-zinc-200 hover:text-steel text-sm font-medium transition-colors">
+            <svg class="w-4 h-4 text-steel" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+            Contact / Email
+          </a>
+        `);
+      }
+      document.getElementById("heroActions").innerHTML = actions.join("");
+
+      // Impact Highlights Strip
+      document.getElementById("metricsGrid").innerHTML = (d.metrics || []).map(m => `
+        <div class="rounded-xl bg-surface border border-hairline p-4 sm:p-5 hover:border-accent/50 transition-colors">
+          <div class="text-xl sm:text-2xl font-semibold tracking-tight text-steel">${esc(m.value)}</div>
+          <div class="mt-1 text-xs text-zinc-400 leading-snug">${esc(m.label)}</div>
+        </div>
+      `).join("");
+
+      // Experience Timeline
+      document.getElementById("experienceList").innerHTML = (d.experience || []).map(exp => `
+        <article class="relative">
+          <span class="absolute -left-[30px] sm:-left-[38px] top-1.5 w-2.5 h-2.5 rounded-full bg-steel ring-4 ring-canvas"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-semibold text-white">
+                ${esc(exp.role)}
+                <span class="text-zinc-500 font-normal mx-1.5">—</span>
+                <span class="text-steel font-medium">${esc(exp.company)}</span>
+              </h3>
+              <p class="text-xs text-zinc-500 mt-0.5">${esc(exp.location)}</p>
+            </div>
+            <span class="text-xs font-medium text-steel/90 tabular-nums shrink-0">${esc(exp.period)}</span>
+          </div>
+          <ul class="space-y-2 text-sm text-zinc-400 leading-relaxed max-w-3xl">
+            ${(exp.highlights || []).map(item => `
+              <li class="flex gap-2.5">
+                <span class="text-steel mt-1.5 text-[8px] shrink-0">●</span>
+                <span>${esc(item)}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </article>
+      `).join("");
+
+      // Projects Grid
+      document.getElementById("projectsGrid").innerHTML = (d.projects || []).map(proj => `
+        <article class="group rounded-2xl bg-surface border border-hairline hover:border-accent/55 hover:bg-surfaceHover p-6 flex flex-col transition-all duration-200">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs text-steel/85 font-medium mb-1.5">${esc(proj.subtitle)}${proj.period ? ` | ${esc(proj.period)}` : ""}</p>
+              <h3 class="text-base sm:text-lg font-semibold text-white group-hover:text-steel transition-colors leading-snug">
+                ${esc(proj.title)}
+              </h3>
+            </div>
+            ${proj.link ? `
+              <a href="${esc(proj.link)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(proj.title)}" class="p-2 rounded-lg text-zinc-400 hover:text-steel hover:bg-steelSoft transition-colors shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                </svg>
+              </a>
+            ` : ""}
+          </div>
+
+          <div class="mt-4 space-y-2 text-sm text-zinc-400 leading-relaxed flex-1">
+            ${(proj.description || []).map(line => `<p>${esc(line)}</p>`).join("")}
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-hairline/80 flex flex-wrap gap-2">
+            ${(proj.tags || []).map(tag => `
+              <span class="px-2.5 py-1 rounded-md bg-canvasAlt border border-hairline text-[11px] font-medium text-steel/90">
+                ${esc(tag)}
+              </span>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      // Skills Grid
+      document.getElementById("skillsGrid").innerHTML = (d.skills || []).map(group => `
+        <div class="rounded-xl bg-surface border border-hairline p-5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-steel/90 mb-3.5">${esc(group.category)}</h3>
+          <div class="flex flex-wrap gap-2">
+            ${(group.items || []).map(skill => `
+              <span class="px-3 py-1.5 rounded-lg bg-canvasAlt border border-hairline text-xs font-medium text-zinc-200 hover:border-accent/60 hover:bg-steelSoft hover:text-steel transition-colors">
+                ${esc(skill)}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      // Certifications
+      document.getElementById("certificationsList").innerHTML = (d.certifications || []).map(cert => `
+        <span class="px-3 py-1 rounded-full bg-steelSoft border border-accent/40 text-xs font-medium text-steel">
+          ${esc(cert)}
+        </span>
+      `).join("");
+
+      // Education Grid
+      document.getElementById("educationGrid").innerHTML = (d.education || []).map(ed => `
+        <article class="rounded-xl bg-surface border border-hairline hover:border-accent/45 transition-colors p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="text-base font-semibold text-white">${esc(ed.school)}</h3>
+            <span class="text-xs text-steel/90 tabular-nums shrink-0">${esc(ed.period)}</span>
+          </div>
+          <p class="mt-1.5 text-sm text-zinc-300">${esc(ed.degree)}</p>
+          <p class="mt-1 text-xs text-zinc-500">${esc(ed.location)}</p>
+        </article>
+      `).join("");
+
+      // Contact Links
+      const contactItems = [];
+      if (d.profile.email) {
+        contactItems.push(`
+          <a href="mailto:${esc(d.profile.email)}" class="inline-flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-semibold transition-colors whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+            ${esc(d.profile.email)}
+          </a>
+        `);
+      }
+      if (d.profile.phone) {
+        contactItems.push(`
+          <a href="tel:${esc(d.profile.phone.replace(/\s+/g, ''))}" class="inline-flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl bg-canvasAlt hover:bg-surfaceHover border border-hairline hover:border-accent/50 text-zinc-300 hover:text-steel text-sm font-medium transition-colors whitespace-nowrap">
+            <svg class="w-4 h-4 text-steel shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            ${esc(d.profile.phone)}
+          </a>
+        `);
+      }
+      if (d.profile.linkedin || d.profile.github) {
+        contactItems.push(`
+          <div class="flex items-center gap-2">
+            ${d.profile.linkedin ? `<a href="${esc(d.profile.linkedin)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-canvasAlt hover:bg-surfaceHover border border-hairline hover:border-accent/50 text-xs font-medium text-zinc-300 hover:text-steel transition-colors">LinkedIn</a>` : ""}
+            ${d.profile.github ? `<a href="${esc(d.profile.github)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-canvasAlt hover:bg-surfaceHover border border-hairline hover:border-accent/50 text-xs font-medium text-zinc-300 hover:text-steel transition-colors">GitHub</a>` : ""}
+          </div>
+        `);
+      }
+      document.getElementById("contactLinks").innerHTML = contactItems.join("");
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Mobile Menu Logic                                                   */
+    /* ------------------------------------------------------------------ */
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuIconOpen = document.getElementById("menuIconOpen");
+    const menuIconClose = document.getElementById("menuIconClose");
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle("hidden", !open);
+      menuIconOpen.classList.toggle("hidden", open);
+      menuIconClose.classList.toggle("hidden", !open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = !mobileMenu.classList.contains("hidden");
+      setMobileMenu(!isOpen);
+    });
+
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => setMobileMenu(false));
+    });
+
+    /* ------------------------------------------------------------------ */
+    /* IntersectionObserver Reveal Animation                               */
+    /* ------------------------------------------------------------------ */
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    /* ------------------------------------------------------------------ */
+    /* Slide-Over Portfolio Editor Modal                                   */
+    /* ------------------------------------------------------------------ */
+    const editorModal = document.getElementById("editorModal");
+    const editorBackdrop = document.getElementById("editorBackdrop");
+    const editorDrawer = document.getElementById("editorDrawer");
+    const editorBody = document.getElementById("editorBody");
+
+    function openEditor() {
+      draftData = deepClone(state.data);
+      activeTab = "profile";
+      updateTabUI();
+      renderEditorTab();
+      editorModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        editorBackdrop.classList.remove("opacity-0");
+        editorBackdrop.classList.add("opacity-100");
+        editorDrawer.classList.remove("translate-x-full");
+        editorDrawer.classList.add("translate-x-0");
+      });
+    }
+
+    function closeEditor() {
+      editorBackdrop.classList.add("opacity-0");
+      editorBackdrop.classList.remove("opacity-100");
+      editorDrawer.classList.add("translate-x-full");
+      editorDrawer.classList.remove("translate-x-0");
+      document.body.style.overflow = "";
+      setTimeout(() => {
+        editorModal.classList.add("hidden");
+      }, 280);
+    }
+
+    function updateTabUI() {
+      document.querySelectorAll(".editor-tab").forEach(btn => {
+        const isActive = btn.dataset.tab === activeTab;
+        btn.classList.toggle("border-steel", isActive);
+        btn.classList.toggle("text-steel", isActive);
+        btn.classList.toggle("border-transparent", !isActive);
+        btn.classList.toggle("text-zinc-400", !isActive);
+      });
+    }
+
+    function syncDraftFromCurrentTab() {
+      if (!draftData) return;
+
+      if (activeTab === "profile") {
+        draftData.profile.name = editorBody.querySelector("#ed_name").value.trim();
+        draftData.profile.role = editorBody.querySelector("#ed_role").value.trim();
+        draftData.profile.location = editorBody.querySelector("#ed_location").value.trim();
+        const activePresetBtn = editorBody.querySelector("[data-preset].is-selected");
+        if (activePresetBtn) {
+          draftData.profile.themePreset = activePresetBtn.dataset.preset;
+        }
+        draftData.profile.profilePhoto = editorBody.querySelector("#ed_photoUrl").value.trim();
+        draftData.profile.bio = editorBody.querySelector("#ed_bio").value.trim();
+        draftData.profile.contactHeading = editorBody.querySelector("#ed_contactHeading").value.trim();
+        draftData.profile.email = editorBody.querySelector("#ed_email").value.trim();
+        draftData.profile.phone = editorBody.querySelector("#ed_phone").value.trim();
+        draftData.profile.linkedin = editorBody.querySelector("#ed_linkedin").value.trim();
+        draftData.profile.github = editorBody.querySelector("#ed_github").value.trim();
+
+        const metricRows = editorBody.querySelectorAll("[data-metric-idx]");
+        draftData.metrics = Array.from(metricRows).map(row => ({
+          value: row.querySelector(".m-val").value.trim(),
+          label: row.querySelector(".m-lbl").value.trim()
+        })).filter(m => m.value || m.label);
+      } else if (activeTab === "experience") {
+        const expRows = editorBody.querySelectorAll("[data-exp-idx]");
+        draftData.experience = Array.from(expRows).map(row => ({
+          company: row.querySelector(".e-company").value.trim(),
+          role: row.querySelector(".e-role").value.trim(),
+          location: row.querySelector(".e-location").value.trim(),
+          period: row.querySelector(".e-period").value.trim(),
+          highlights: row.querySelector(".e-highlights").value
+            .split("\n")
+            .map(l => l.trim())
+            .filter(Boolean)
+        }));
+      } else if (activeTab === "projects") {
+        const projRows = editorBody.querySelectorAll("[data-proj-idx]");
+        draftData.projects = Array.from(projRows).map(row => ({
+          title: row.querySelector(".p-title").value.trim(),
+          subtitle: row.querySelector(".p-subtitle").value.trim(),
+          period: row.querySelector(".p-period").value.trim(),
+          link: row.querySelector(".p-link").value.trim(),
+          description: row.querySelector(".p-desc").value
+            .split("\n")
+            .map(l => l.trim())
+            .filter(Boolean),
+          tags: row.querySelector(".p-tags").value
+            .split(",")
+            .map(t => t.trim())
+            .filter(Boolean)
+        }));
+      } else if (activeTab === "skills") {
+        draftData.certifications = editorBody.querySelector("#ed_certs").value
+          .split(",")
+          .map(c => c.trim())
+          .filter(Boolean);
+
+        const skillRows = editorBody.querySelectorAll("[data-skill-idx]");
+        draftData.skills = Array.from(skillRows).map(row => ({
+          category: row.querySelector(".s-cat").value.trim(),
+          items: row.querySelector(".s-items").value
+            .split(",")
+            .map(i => i.trim())
+            .filter(Boolean)
+        }));
+
+        const eduRows = editorBody.querySelectorAll("[data-edu-idx]");
+        draftData.education = Array.from(eduRows).map(row => ({
+          school: row.querySelector(".ed-school").value.trim(),
+          degree: row.querySelector(".ed-degree").value.trim(),
+          location: row.querySelector(".ed-location").value.trim(),
+          period: row.querySelector(".ed-period").value.trim()
+        }));
+      } else if (activeTab === "json") {
+        const raw = editorBody.querySelector("#ed_raw_json").value;
+        try {
+          draftData = JSON.parse(raw);
+        } catch (err) {
+          showToast("Invalid JSON syntax — fix before saving");
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function renderEditorTab() {
+      if (activeTab === "profile") {
+        const p = draftData.profile;
+        const currentPreset = p.themePreset || "plum";
+        editorBody.innerHTML = `
+          <div class="p-4 rounded-xl bg-surface border border-hairline space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="editor-label mb-0">Color Preset</span>
+              <span class="text-[11px] text-steel">${esc((THEME_PRESETS[currentPreset] || THEME_PRESETS.plum).label)}</span>
+            </div>
+            <div id="ed_presetGroup" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${Object.entries(THEME_PRESETS).map(([key, cfg]) => {
+                const selected = key === currentPreset;
+                return `
+                  <button
+                    type="button"
+                    data-preset="${key}"
+                    class="flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${selected ? "is-selected border-steel bg-steelSoft text-white" : "border-hairline bg-canvasAlt text-zinc-300 hover:border-accent/50"}"
+                  >
+                    <span class="w-3 h-3 rounded-full shrink-0" style="background:${cfg.swatch}"></span>
+                    <span>${esc(cfg.label)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface border border-hairline flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-16 h-16 rounded-full ring-1 ring-zinc-700 overflow-hidden bg-canvasAlt flex items-center justify-center shrink-0">
+              <img id="ed_photoPreview" src="${esc(p.profilePhoto || "")}" alt="Preview" class="w-full h-full object-cover object-top ${p.profilePhoto ? "" : "hidden"}" onerror="this.classList.add('hidden')" />
+              <span class="text-sm font-semibold text-zinc-200 ${p.profilePhoto ? "hidden" : ""}" id="ed_photoPreviewFallback">${esc(p.initials || "AP")}</span>
+            </div>
+            <div class="flex-1 space-y-2">
+              <label class="editor-label" for="ed_photoUrl">Profile Photo URL or Path</label>
+              <input id="ed_photoUrl" class="editor-input" placeholder="./profile.jpg or https://..." value="${esc(p.profilePhoto || "")}" />
+              <div class="flex items-center gap-3">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-canvasAlt hover:bg-surfaceHover border border-hairline text-xs font-medium text-zinc-200 cursor-pointer transition-colors">
+                  Upload local image
+                  <input id="ed_photoFile" type="file" accept="image/*" class="hidden" />
+                </label>
+                <span class="text-[11px] text-zinc-500">Previewed via Data URL in localStorage</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="editor-label" for="ed_name">Full Name</label>
+              <input id="ed_name" class="editor-input" value="${esc(p.name)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ed_role">Role / Title</label>
+              <input id="ed_role" class="editor-input" value="${esc(p.role)}" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="editor-label" for="ed_location">Location</label>
+              <input id="ed_location" class="editor-input" value="${esc(p.location)}" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="editor-label" for="ed_bio">Hero Bio</label>
+              <textarea id="ed_bio" rows="4" class="editor-input resize-y">${esc(p.bio)}</textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="editor-label" for="ed_contactHeading">Contact Section Heading</label>
+              <input id="ed_contactHeading" class="editor-input" value="${esc(p.contactHeading)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ed_email">Email</label>
+              <input id="ed_email" class="editor-input" value="${esc(p.email)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ed_phone">Phone</label>
+              <input id="ed_phone" class="editor-input" value="${esc(p.phone)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ed_linkedin">LinkedIn URL</label>
+              <input id="ed_linkedin" class="editor-input" value="${esc(p.linkedin)}" />
+            </div>
+            <div>
+              <label class="editor-label" for="ed_github">GitHub URL</label>
+              <input id="ed_github" class="editor-input" value="${esc(p.github)}" />
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-hairline space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Impact Metrics</h3>
+              <button type="button" id="addMetricBtn" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-hairline text-xs font-medium text-white cursor-pointer">+ Add Metric</button>
+            </div>
+            <div id="ed_metricsList" class="space-y-2.5">
+              ${(draftData.metrics || []).map((m, i) => `
+                <div data-metric-idx="${i}" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-3 rounded-xl bg-surface border border-hairline">
+                  <input class="editor-input m-val sm:col-span-4" placeholder="Value (e.g. 35%)" value="${esc(m.value)}" />
+                  <input class="editor-input m-lbl sm:col-span-6" placeholder="Label" value="${esc(m.label)}" />
+                  <button type="button" data-del-metric="${i}" class="sm:col-span-2 text-xs text-zinc-500 hover:text-red-400 text-center py-2 cursor-pointer">Remove</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        editorBody.querySelector("#addMetricBtn").addEventListener("click", () => {
+          syncDraftFromCurrentTab();
+          draftData.metrics.push({ value: "", label: "" });
+          renderEditorTab();
+        });
+        editorBody.querySelectorAll("[data-del-metric]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            syncDraftFromCurrentTab();
+            draftData.metrics.splice(Number(btn.dataset.delMetric), 1);
+            renderEditorTab();
+          });
+        });
+
+        editorBody.querySelectorAll("[data-preset]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const nextPreset = btn.dataset.preset;
+            draftData.profile.themePreset = nextPreset;
+            applyThemePreset(nextPreset);
+            editorBody.querySelectorAll("[data-preset]").forEach(b => {
+              const isSel = b.dataset.preset === nextPreset;
+              b.classList.toggle("is-selected", isSel);
+              b.classList.toggle("border-steel", isSel);
+              b.classList.toggle("bg-steelSoft", isSel);
+              b.classList.toggle("text-white", isSel);
+              b.classList.toggle("border-hairline", !isSel);
+              b.classList.toggle("bg-canvasAlt", !isSel);
+              b.classList.toggle("text-zinc-300", !isSel);
+            });
+          });
+        });
+
+        const photoFileInput = editorBody.querySelector("#ed_photoFile");
+        const photoUrlInput = editorBody.querySelector("#ed_photoUrl");
+        const photoPreview = editorBody.querySelector("#ed_photoPreview");
+        const photoFallback = editorBody.querySelector("#ed_photoPreviewFallback");
+
+        photoFileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            photoUrlInput.value = reader.result;
+            photoPreview.src = reader.result;
+            photoPreview.classList.remove("hidden");
+            photoFallback.classList.add("hidden");
+            showToast("Photo loaded — click Save Changes to apply");
+          };
+          reader.readAsDataURL(file);
+        });
+      } else if (activeTab === "experience") {
+        editorBody.innerHTML = `
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-zinc-400">One bullet point per line inside Highlights.</p>
+            <button type="button" id="addExpBtn" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-hairline text-xs font-medium text-white cursor-pointer">+ Add Role</button>
+          </div>
+          <div class="space-y-4">
+            ${(draftData.experience || []).map((exp, i) => `
+              <div data-exp-idx="${i}" class="p-4 rounded-xl bg-surface border border-hairline space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-zinc-300">${esc(exp.company || "New Role")}</span>
+                  <button type="button" data-del-exp="${i}" class="text-xs text-zinc-500 hover:text-red-400 transition-colors cursor-pointer">Delete</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="editor-label">Company</label>
+                    <input class="editor-input e-company" value="${esc(exp.company)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Role</label>
+                    <input class="editor-input e-role" value="${esc(exp.role)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Location</label>
+                    <input class="editor-input e-location" value="${esc(exp.location)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Period</label>
+                    <input class="editor-input e-period" value="${esc(exp.period)}" />
+                  </div>
+                </div>
+                <div>
+                  <label class="editor-label">Highlights (one per line)</label>
+                  <textarea rows="4" class="editor-input e-highlights resize-y">${esc((exp.highlights || []).join("\n"))}</textarea>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        editorBody.querySelector("#addExpBtn").addEventListener("click", () => {
+          syncDraftFromCurrentTab();
+          draftData.experience.unshift({ company: "", role: "", location: "", period: "", highlights: [] });
+          renderEditorTab();
+        });
+        editorBody.querySelectorAll("[data-del-exp]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            syncDraftFromCurrentTab();
+            draftData.experience.splice(Number(btn.dataset.delExp), 1);
+            renderEditorTab();
+          });
+        });
+      } else if (activeTab === "projects") {
+        editorBody.innerHTML = `
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-zinc-400">Separate tags with commas. One paragraph per line in Description.</p>
+            <button type="button" id="addProjBtn" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-hairline text-xs font-medium text-white cursor-pointer">+ Add Project</button>
+          </div>
+          <div class="space-y-4">
+            ${(draftData.projects || []).map((proj, i) => `
+              <div data-proj-idx="${i}" class="p-4 rounded-xl bg-surface border border-hairline space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-zinc-300">${esc(proj.title || "New Project")}</span>
+                  <button type="button" data-del-proj="${i}" class="text-xs text-zinc-500 hover:text-red-400 transition-colors cursor-pointer">Delete</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="sm:col-span-2">
+                    <label class="editor-label">Project Title</label>
+                    <input class="editor-input p-title" value="${esc(proj.title)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Subtitle / Type</label>
+                    <input class="editor-input p-subtitle" value="${esc(proj.subtitle)}" />
+                  </div>
+                  <div>
+                    <label class="editor-label">Period</label>
+                    <input class="editor-input p-period" value="${esc(proj.period)}" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="editor-label">External Link (optional)</label>
+                    <input class="editor-input p-link" placeholder="https://..." value="${esc(proj.link || "")}" />
+                  </div>
+                </div>
+                <div>
+                  <label class="editor-label">Description (one paragraph per line)</label>
+                  <textarea rows="3" class="editor-input p-desc resize-y">${esc((proj.description || []).join("\n"))}</textarea>
+                </div>
+                <div>
+                  <label class="editor-label">Tags (comma-separated)</label>
+                  <input class="editor-input p-tags" value="${esc((proj.tags || []).join(", "))}" />
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        editorBody.querySelector("#addProjBtn").addEventListener("click", () => {
+          syncDraftFromCurrentTab();
+          draftData.projects.unshift({ title: "", subtitle: "", period: "", link: "", description: [], tags: [] });
+          renderEditorTab();
+        });
+        editorBody.querySelectorAll("[data-del-proj]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            syncDraftFromCurrentTab();
+            draftData.projects.splice(Number(btn.dataset.delProj), 1);
+            renderEditorTab();
+          });
+        });
+      } else if (activeTab === "skills") {
+        editorBody.innerHTML = `
+          <div>
+            <label class="editor-label" for="ed_certs">Certifications (comma-separated)</label>
+            <input id="ed_certs" class="editor-input" value="${esc((draftData.certifications || []).join(", "))}" />
+          </div>
+
+          <div class="pt-4 border-t border-hairline space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Skill Groups</h3>
+            ${(draftData.skills || []).map((g, i) => `
+              <div data-skill-idx="${i}" class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
+                <input class="editor-input s-cat font-medium" placeholder="Category" value="${esc(g.category)}" />
+                <input class="editor-input s-items" placeholder="Comma-separated skills" value="${esc((g.items || []).join(", "))}" />
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="pt-4 border-t border-hairline space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Education</h3>
+            ${(draftData.education || []).map((ed, i) => `
+              <div data-edu-idx="${i}" class="p-3.5 rounded-xl bg-surface border border-hairline grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input class="editor-input ed-school" placeholder="School" value="${esc(ed.school)}" />
+                <input class="editor-input ed-period" placeholder="Period" value="${esc(ed.period)}" />
+                <input class="editor-input ed-degree" placeholder="Degree" value="${esc(ed.degree)}" />
+                <input class="editor-input ed-location" placeholder="Location" value="${esc(ed.location)}" />
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (activeTab === "json") {
+        editorBody.innerHTML = `
+          <div class="space-y-2">
+            <p class="text-xs text-zinc-400">Edit the complete portfolio JSON directly or paste a previously exported <code class="text-zinc-200">data.json</code>.</p>
+            <textarea id="ed_raw_json" rows="20" spellcheck="false" class="editor-input font-mono text-xs leading-relaxed resize-y">${esc(JSON.stringify(draftData, null, 2))}</textarea>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll(".editor-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!syncDraftFromCurrentTab()) return;
+        activeTab = btn.dataset.tab;
+        updateTabUI();
+        renderEditorTab();
+      });
+    });
+
+    document.getElementById("saveEditorBtn").addEventListener("click", () => {
+      if (!syncDraftFromCurrentTab()) return;
+      state.data = deepClone(draftData);
+      state.isCustom = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (err) {
+        console.warn("Could not save to localStorage:", err);
+      }
+      renderPortfolio();
+      closeEditor();
+      showToast("Portfolio updated & saved locally");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!syncDraftFromCurrentTab()) return;
+      const blob = new Blob([JSON.stringify(draftData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported data.json");
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      if (!syncDraftFromCurrentTab()) return;
+      const jsonText = JSON.stringify(draftData, null, 2);
+      const ta = document.createElement("textarea");
+      ta.value = jsonText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied JSON to clipboard");
+      } catch (err) {
+        showToast("Could not copy automatically");
+      }
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {}
+      state.data = deepClone(PORTFOLIO_DATA);
+      state.isCustom = false;
+      draftData = deepClone(PORTFOLIO_DATA);
+      renderPortfolio();
+      renderEditorTab();
+      showToast("Reset to default content");
+    });
+
+    document.getElementById("openEditorBtn").addEventListener("click", openEditor);
+    document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+    editorBackdrop.addEventListener("click", closeEditor);
+
+    // Import JSON handler
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (!parsed.profile || !Array.isArray(parsed.experience)) {
+            showToast("JSON missing required profile/experience fields");
+            return;
+          }
+          draftData = parsed;
+          state.data = deepClone(parsed);
+          state.isCustom = true;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+          renderPortfolio();
+          renderEditorTab();
+          showToast("Imported JSON & saved locally");
+        } catch (err) {
+          showToast("Invalid JSON file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Resume / CV Modal logic
+    const resumeModal = document.getElementById("resumeModal");
+    function renderResumeModal() {
+      const d = state.data;
+      document.getElementById("resumeTitle").textContent = d.profile.name;
+      document.getElementById("resumeContent").innerHTML = `
+        <section>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-steel mb-1.5">Summary</h3>
+          <p class="text-zinc-300">${esc(d.profile.bio)}</p>
+        </section>
+        <section>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-steel mb-2">Experience</h3>
+          <div class="space-y-4">
+            ${(d.experience || []).map(exp => `
+              <div>
+                <div class="flex justify-between gap-2"><strong class="text-white">${esc(exp.role)} — ${esc(exp.company)}</strong><span class="text-xs text-zinc-400">${esc(exp.period)}</span></div>
+                <p class="text-xs text-zinc-500">${esc(exp.location)}</p>
+                <ul class="mt-1.5 list-disc list-inside text-zinc-300 space-y-1">${(exp.highlights || []).map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+        <section>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-steel mb-2">Projects</h3>
+          <div class="space-y-3">
+            ${(d.projects || []).map(p => `
+              <div>
+                <div class="flex justify-between gap-2"><strong class="text-white">${esc(p.title)}</strong><span class="text-xs text-zinc-400">${esc(p.period)}</span></div>
+                <p class="text-zinc-300 mt-1">${esc((p.description || []).join(" "))}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+        <section>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-steel mb-2">Education</h3>
+          <div class="space-y-2">
+            ${(d.education || []).map(ed => `<div><strong class="text-white">${esc(ed.school)}</strong> — ${esc(ed.degree)} <span class="text-xs text-zinc-400">(${esc(ed.period)})</span></div>`).join("")}
+          </div>
+        </section>
+      `;
+    }
+    function openResume() {
+      renderResumeModal();
+      resumeModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeResume() {
+      resumeModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("openResumeBtn").addEventListener("click", openResume);
+    document.getElementById("openResumeMobileBtn").addEventListener("click", () => {
+      setMobileMenu(false);
+      openResume();
+    });
+    document.getElementById("closeResumeBtn").addEventListener("click", closeResume);
+    document.getElementById("resumeBackdrop").addEventListener("click", closeResume);
+    document.getElementById("printResumeBtn").addEventListener("click", () => window.print());
+
+    // Active section highlight in sticky nav
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const sectionIds = ["about", "experience", "projects", "education", "skills", "contact"];
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { rootMargin: "-25% 0px -60% 0px" });
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) navObserver.observe(el);
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (!editorModal.classList.contains("hidden")) closeEditor();
+        if (!resumeModal.classList.contains("hidden")) closeResume();
+      }
+    });
+
+    renderPortfolio();
+  </script>
+</body>
+</html>
